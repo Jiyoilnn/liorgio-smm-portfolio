@@ -258,4 +258,69 @@
     });
   } catch (e) {}
 
+  try {
+  /* showcase: category tabs (one panel at a time, deep-linkable by #hash) */
+  const tabs = $$('.sc-tab');
+  if (tabs.length) {
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const headEl = $('#site-head');
+    const setNavH = () => document.documentElement.style.setProperty('--nav-h', (headEl ? headEl.offsetHeight : 0) + 'px');
+    setNavH(); addEventListener('resize', setNavH);
+    const bar = $('.sc-tabs-bar');
+    const legacy = { 'capcut-edits': 'gaming', showcase: 'pov', reels: 'pov', 'ai-videos': 'ai-editing', design: 'ai-design', 'fooly-carousel': 'ai-design', 'sample-week': 'ai-design', graphics: 'graphic-design' };
+    const select = (id, opts = {}) => {
+      const k = tabs.findIndex((t) => t.getAttribute('aria-controls') === id);
+      if (k < 0) return false;
+      tabs.forEach((t, i) => { const on = i === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, i) => {
+        p.hidden = i !== k;
+        if (i !== k) p.querySelectorAll('video').forEach((v) => v.pause());
+      });
+      tabs[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (opts.focus) tabs[k].focus();
+      if (opts.push) history.replaceState(null, '', '#' + id);
+      if (opts.scroll && bar) {
+        const y = bar.getBoundingClientRect().top + scrollY - (headEl ? headEl.offsetHeight : 0);
+        if (scrollY > y) scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
+      }
+      dispatchEvent(new Event('resize'));
+      return true;
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', (e) => { e.preventDefault(); select(t.getAttribute('aria-controls'), { push: true, scroll: true }); });
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
+        if (d === undefined) return;
+        e.preventDefault();
+        select(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), { focus: true, push: true });
+      });
+    });
+    const fromHash = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (!h) return;
+      if (select(h)) return;
+      if (legacy[h]) { select(legacy[h]); return; }
+      const el = document.getElementById(h);
+      const p = el && el.closest('.sc-panel');
+      if (p) { select(p.id); el.scrollIntoView(); }
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+
+  /* podcast clips: show all */
+  const podBtn = $('#pod-toggle');
+  if (podBtn) {
+    const more = $$('#pod-grid [data-more]');
+    podBtn.addEventListener('click', () => {
+      const open = podBtn.getAttribute('aria-expanded') !== 'true';
+      more.forEach((li) => { li.hidden = !open; });
+      podBtn.setAttribute('aria-expanded', String(open));
+      podBtn.textContent = open ? 'Show fewer clips' : 'Show all 30 clips';
+      if (open && more[0]) more[0].querySelector('video')?.focus?.();
+      if (!open) $('#podcast-clips').scrollIntoView({ block: 'start' });
+    });
+  }
+  } catch (e) {}
+
 })();

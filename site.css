@@ -733,3 +733,17 @@ main:not(.pg-index) .section-head .eyebrow{display:none}
 .test-steps{list-style:decimal;padding-left:1.4em;max-width:75ch}
 .test-steps li{margin-bottom:6px}
 @media (max-width:860px){.copy-grid{grid-template-columns:minmax(0,1fr)}}
+/* showcase: category tabs */
+.sc-tabs-bar{position:sticky;top:var(--nav-h,84px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.sc-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none;scroll-snap-type:x proximity}
+.sc-tabs::-webkit-scrollbar{display:none}
+.sc-tab{flex:none;scroll-snap-align:start;text-decoration:none;color:inherit;white-space:nowrap}
+.sc-tab:hover{border-color:var(--ink)}
+.sc-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sc-tab:focus-visible{outline:3px solid var(--sun,#f2c94c);outline-offset:2px}
+.sc-panel:focus{outline:none}
+.sc-panel[hidden]{display:none}
+.pod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 16px;list-style:none;padding:0;margin:0}
+.pod-grid [hidden]{display:none}
+.pod-more{display:flex;justify-content:center;margin-top:28px}
+@media (max-width:600px){.pod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.sc-tabs{padding:10px 0}}
