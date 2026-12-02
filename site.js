@@ -308,19 +308,19 @@
     addEventListener('hashchange', fromHash);
   }
 
-  /* podcast clips: show all */
-  const podBtn = $('#pod-toggle');
-  if (podBtn) {
-    const more = $$('#pod-grid [data-more]');
-    podBtn.addEventListener('click', () => {
-      const open = podBtn.getAttribute('aria-expanded') !== 'true';
+  /* podcast and quote series: show all */
+  $$('.pod-toggle').forEach((btn) => {
+    const grid = document.getElementById(btn.getAttribute('aria-controls'));
+    const more = $$('[data-more]', grid);
+    const sec = btn.closest('section');
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
       more.forEach((li) => { li.hidden = !open; });
-      podBtn.setAttribute('aria-expanded', String(open));
-      podBtn.textContent = open ? 'Show fewer clips' : 'Show all 30 clips';
-      if (open && more[0]) more[0].querySelector('video')?.focus?.();
-      if (!open) $('#podcast-clips').scrollIntoView({ block: 'start' });
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show fewer' : btn.dataset.label;
+      if (!open && sec) sec.scrollIntoView({ block: 'start' });
     });
-  }
+  });
   } catch (e) {}
 
 })();

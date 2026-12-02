@@ -747,3 +747,9 @@ main:not(.pg-index) .section-head .eyebrow{display:none}
 .pod-grid [hidden]{display:none}
 .pod-more{display:flex;justify-content:center;margin-top:28px}
 @media (max-width:600px){.pod-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.sc-tabs{padding:10px 0}}
+.pod-intro{padding-bottom:0}
+.pod-nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:4px}
+.pod-nav small{font:600 .72rem/1 var(--mono);opacity:.6;margin-left:2px}
+.pod-series{scroll-margin-top:calc(var(--nav-h,84px) + 72px)}
+.pod-toggle.btn{color:var(--ink);background:transparent;border:1.5px solid var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pod-toggle.btn:hover{background:var(--ink);color:var(--bg)}
