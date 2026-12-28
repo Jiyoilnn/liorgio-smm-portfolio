@@ -4,22 +4,24 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
    alternating case-study rows; masonry content wall; warm-ivory bands alternate with pale gray. Light theme by request. */
 :root{
   color-scheme: light;
-  --bg:#F5F0E6;        /* warm off-white */
-  --alt:#ECE5D6;       /* pale gray bands */
+  --bg:#EEF2F8;        /* screen light */
+  --alt:#E0E7F2;       /* cooler band */
   --card:#FFFFFF;
   --ink:#14203F;       /* charcoal */
   --muted:#565D70;
-  --line:#DDD5C3;
+  --line:#CBD5E6;
   --sun:#F7C331;       /* accent yellow */
-  --sun-deep:#EDB51C;  /* button hover */
-  --sun-ledge:#B98A00; /* button base edge */
-  --cream:#FFF0BF;     /* highlight wash */
-  --amber:#7A5600;     /* link text on light surfaces */
+  --sun-deep:#FFD355;  /* button hover */
+  --sun-ledge:#C99A12; /* yellow edge */
+  --cream:#FFF1C4;     /* highlight wash */
+  --amber:#2952E3;     /* link text on light surfaces (clip blue) */
+  --clip:#2952E3;      /* video track */
+  --cap:#FF7DB8;       /* caption track */
   --live:#1E7B3C;
-  --dot:#D2C9B4;
+  --dot:#B9C5DA;
   --shadow-sm:0 1px 2px rgba(20,32,63,.05),0 6px 18px -8px rgba(20,32,63,.10);
   --shadow-lg:0 2px 6px rgba(20,32,63,.05),0 28px 56px -22px rgba(20,32,63,.24);
-  --display:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Archivo","Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r-lg:26px; --r-md:18px; --r-sm:12px;
@@ -304,7 +306,7 @@ button.float:hover,button.float:focus-visible{scale:1.04;box-shadow:0 2px 6px rg
 .gd{--gd-cap:1180px;margin-top:clamp(72px,9vw,128px);padding-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
 .gd-clip{position:relative}
 .gd-clip.is-collapsed{max-height:var(--gd-cap);overflow:hidden;overflow:clip}
-.gd-clip.is-collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(rgba(245,240,230,0),var(--bg) 88%);pointer-events:none}
+.gd-clip.is-collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(rgba(238,242,248,0),var(--bg) 88%);pointer-events:none}
 .gd-wall{columns:4 220px;column-gap:16px}
 .gd-wall.js{columns:auto;display:flex;align-items:flex-start;gap:16px}
 .gd-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
@@ -528,10 +530,10 @@ html:has(.lb[open]){overflow:hidden}
 
 
 /* =====================================================================
-   v2 theme: studio grey, blazer navy, signal orange. Liorgio is the face:
+   v2 theme: studio, blazer navy, studio yellow. Liorgio is the face:
    a live cut-out on the home page, a still pose in every page header.
    ===================================================================== */
-:root{--poster:"Unbounded","Arial Black",system-ui,sans-serif;--navy:#14203F;--paper:#F6F8FB}
+:root{--poster:"Archivo","Arial Black",system-ui,sans-serif;--navy:#14203F;--paper:#F6F8FB}
 @view-transition{navigation:auto}
 ::view-transition-group(studio){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
@@ -557,7 +559,7 @@ mark{border-radius:.18em}
 /* ---------- home hero: the studio video is the face of the site ---------- */
 .glass{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 34px 60px -34px rgba(20,32,63,.55)}
 .hero3{position:relative}
-.hero3-media{position:relative;height:clamp(520px,calc(100svh - 76px),56.25vw);min-height:520px;overflow:hidden;background:#D9CDB6;view-transition-name:studio}
+.hero3-media{position:relative;height:clamp(520px,calc(100svh - 76px),56.25vw);min-height:520px;overflow:hidden;background:var(--navy);view-transition-name:studio}
 .hero3-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero3-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,63,0) 38%,rgba(20,32,63,.5) 70%,rgba(20,32,63,.9) 100%)}
 .hero3-copy{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;padding-bottom:clamp(24px,3.4vw,48px);color:#fff;display:grid;gap:10px;justify-items:start}
@@ -613,7 +615,7 @@ mark{border-radius:.18em}
 @media (max-width:560px){.hub-grid{grid-template-columns:minmax(0,1fr)}.tile{min-height:220px}.t-contact .tile-img{width:44%}}
 
 /* ---------- page header: a frame of the studio, title on a glass card ---------- */
-.ph{position:relative;overflow:hidden;background:#D9CDB6;min-height:clamp(300px,33vw,470px);display:grid;align-items:end;view-transition-name:studio}
+.ph{position:relative;overflow:hidden;background:var(--navy);min-height:clamp(300px,33vw,470px);display:grid;align-items:end;view-transition-name:studio}
 .ph-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
 .ph-in{position:relative;padding-block:clamp(20px,3vw,40px)}
 .ph-card{display:grid;gap:10px;width:min(100%,600px);padding:clamp(20px,2.6vw,34px);border-radius:30px;color:var(--navy)}
@@ -626,7 +628,7 @@ main:not(.pg-index) .section-head .eyebrow{display:none}
 
 /* ---------- old pieces, re-tuned for the new theme ---------- */
 .gd{margin-top:0;padding-top:0;border-top:0}
-.gd-clip.is-collapsed::after{background:linear-gradient(rgba(245,240,230,0),var(--bg) 88%)}
+.gd-clip.is-collapsed::after{background:linear-gradient(rgba(238,242,248,0),var(--bg) 88%)}
 .step .no{background:var(--card)}
 .foot{background:var(--navy);color:#fff;border-top:0}
 .foot .brand{color:#fff}
@@ -753,3 +755,51 @@ main:not(.pg-index) .section-head .eyebrow{display:none}
 .pod-series{scroll-margin-top:calc(var(--nav-h,84px) + 72px)}
 .pod-toggle.btn{color:var(--ink);background:transparent;border:1.5px solid var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
 .pod-toggle.btn:hover{background:var(--ink);color:var(--bg)}
+
+/* =====================================================================
+   v3 theme: the edit timeline. Studio yellow is the playhead, clip blue
+   is video and links, caption pink is captions. Archivo stretches from
+   62% to 125%, so headings can widen the way a caption lands.
+   ===================================================================== */
+h1,h2,h3,h4{font-stretch:108%;letter-spacing:-.015em}
+.h2,.name,.ph-title,.tile-t,.rate b,.day .dow,.brand,.quote::before{font-stretch:125%}
+.h2{font-weight:800;font-size:clamp(1.7rem,1.05rem + 2.3vw,3rem);line-height:1.04;letter-spacing:-.025em}
+.brand{letter-spacing:-.02em}
+.brand-mark{border-radius:8px;box-shadow:none;font-stretch:100%}
+.rate b{letter-spacing:-.04em}
+.stats b{font-stretch:100%}
+.link{text-decoration-color:currentColor;text-decoration-thickness:1.5px}
+
+.btn{border-radius:10px;font-weight:700}
+.btn-sun,.btn-sun:hover,.btn-sun:active{box-shadow:none}
+.btn-sun:active,.btn-dark:active{translate:0 1px}
+.btn-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,32,63,.45);border-color:rgba(255,255,255,.6)}
+.btn-glass:hover{background:rgba(20,32,63,.75)}
+.pill a,.chip,.sc-tab{border-radius:8px}
+.menu-btn{border-radius:10px}
+.quote,.plan-step,.copy-card,.beat,.pillar,.svc,.tile{border-radius:14px}
+.reel-frame,.vid-card video{border-radius:12px}
+
+/* page headers: the studio frame moves right, so the title never sits on his face */
+.ph{background:var(--navy);min-height:clamp(300px,31vw,440px);align-items:center}
+.ph-bg{width:128%;max-width:none;object-position:50% 14%}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,32,63,.96) 0%,rgba(20,32,63,.88) 32%,rgba(20,32,63,.28) 58%,rgba(20,32,63,0) 74%)}
+.ph-in{z-index:2}
+.ph-card.glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:0;color:#fff;width:min(100%,500px)}
+.ph-title{font-weight:850;font-size:clamp(2.1rem,1.1rem + 3.6vw,4rem);line-height:.96;letter-spacing:-.035em;text-transform:none;margin-left:0}
+@media (max-width:640px){
+  .ph::before{display:none}
+  .ph-bg{width:100%;aspect-ratio:16/10;object-position:50% 20%}
+  .ph-in{margin-top:0;padding-block:20px 26px}
+  .ph-card.glass{padding:0}
+  .ph-title{font-size:clamp(2rem,10vw,2.8rem)}
+}
+
+/* v3: labels read as sentences, headlines keep one color, certifications opens like the other pages */
+.eyebrow,.stats span,.cal-head span,.tag,.metrics.course > div::before,.metrics.plan > div::before,.item .kind,.item .k,.toolset h3,.also > span,.score .k,.score .pill,.iss,.mailbox .lab{text-transform:none;letter-spacing:0}
+.stats span,.tag,.item .kind,.item .k,.toolset h3,.also > span,.score .k,.score .pill,.iss,.mailbox .lab{font-size:.84rem}
+.h2 mark{background:none;color:inherit;padding:0}
+.pg-certifications .cert-hero{border-bottom:0;background:var(--navy);color:#fff}
+.pg-certifications .cert-hero h1{font-stretch:125%;font-weight:850;letter-spacing:-.035em}
+.cert-hero .lead{color:#D5DCEC}
+.cert-hero .crumb{color:#fff}

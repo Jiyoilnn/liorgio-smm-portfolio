@@ -125,7 +125,7 @@ if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) {
       gdMore.hidden = !tall;
       gdBtn.setAttribute('aria-expanded', String(gdOpen));
       gdLabel.textContent = gdOpen ? 'Show fewer' : `Show all ${gdShown} designs`;
-      gdCount.textContent = gdF === 'all' ? `${gdShown} picks from a library of 200+ designs.` : `Showing ${gdShown} ${gdNames[gdF]} designs.`;
+      gdCount.textContent = gdF === 'all' ? `${gdShown} designs across four pillars.` : `Showing ${gdShown} ${gdNames[gdF]} designs.`;
     };
     const gdApply = (f) => {
       gdF = f;
@@ -236,33 +236,6 @@ if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) {
 
   } catch (e) {}
 
-  /* v2: hero video sound toggle; hub tiles tilt toward the pointer */
-  try {
-    const fine2 = matchMedia('(hover: hover) and (pointer: fine)');
-    const vid = $('#hero-vid'), snd = $('#hero-sound');
-    if (vid && snd) {
-      const label = snd.querySelector('span');
-      if (reduce.matches) { vid.removeAttribute('autoplay'); vid.pause(); }
-      snd.addEventListener('click', () => {
-        const on = vid.muted || vid.paused;
-        vid.muted = !on;
-        if (on) { vid.currentTime = 0; vid.play().catch(() => {}); }
-        snd.setAttribute('aria-pressed', String(on));
-        label.textContent = on ? 'Sound on' : 'Hear me say hi';
-      });
-      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !vid.muted) { vid.muted = true; snd.setAttribute('aria-pressed', 'false'); label.textContent = 'Hear me say hi'; } }).observe(vid);
-    }
-    if (!reduce.matches) $$('.tile').forEach((t) => {
-      t.addEventListener('pointermove', (e) => {
-        if (!fine2.matches) return;
-        const b = t.getBoundingClientRect();
-        t.style.setProperty('--tx', ((e.clientX - b.left) / b.width - .5).toFixed(3));
-        t.style.setProperty('--ty', ((e.clientY - b.top) / b.height - .5).toFixed(3));
-      });
-      t.addEventListener('pointerleave', () => { t.style.setProperty('--tx', 0); t.style.setProperty('--ty', 0); });
-    });
-  } catch (e) {}
-
   try {
   /* showcase: category tabs (one panel at a time, deep-linkable by #hash) */
   const tabs = $$('.sc-tab');
@@ -272,7 +245,7 @@ if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) {
     const setNavH = () => document.documentElement.style.setProperty('--nav-h', (headEl ? headEl.offsetHeight : 0) + 'px');
     setNavH(); addEventListener('resize', setNavH);
     const bar = $('.sc-tabs-bar');
-    const legacy = { 'capcut-edits': 'gaming', showcase: 'pov', reels: 'pov', 'ai-videos': 'ai-editing', design: 'ai-design', 'fooly-carousel': 'ai-design', 'sample-week': 'ai-design', graphics: 'graphic-design' };
+    const legacy = { 'capcut-edits': 'gaming', showcase: 'pov', reels: 'pov', 'ai-videos': 'ai-editing', design: 'graphic-design', 'ai-design': 'graphic-design' };
     const select = (id, opts = {}) => {
       const k = tabs.findIndex((t) => t.getAttribute('aria-controls') === id);
       if (k < 0) return false;
