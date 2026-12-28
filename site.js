@@ -1,4 +1,9 @@
 
+/* clean address: old /page.html links still open, but the address bar shows /page */
+if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) {
+  try { history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash); } catch (e) {}
+}
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

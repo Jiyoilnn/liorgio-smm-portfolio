@@ -31,7 +31,8 @@ No build tools or dependencies. Fonts load from Google Fonts.
 - **Text and numbers:** search `index.html` for the words you want to change.
 - **Images:** add the file to `img/`, then point an `<img src="img/...">` at it.
 - **Colors:** change the tokens at the top of `site.css` (`--sun`, `--ink`, `--bg`, and so on).
-- **Preview locally:** open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+- **Preview locally:** run `npx serve` in this folder and open the address it prints. Links have no `.html` (`/showcase`), and `npx serve` handles that the same way GitHub Pages does.
+- **Links between pages:** write `/showcase`, not `showcase.html`. The files keep their `.html` names.
 
 ## Hosting
 
